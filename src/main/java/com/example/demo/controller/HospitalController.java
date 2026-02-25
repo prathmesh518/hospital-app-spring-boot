@@ -18,6 +18,7 @@ import com.example.demo.entity.Hospital;
 import com.example.demo.service.HospitalService;
 import com.example.demo.util.ResponseStructure;
 
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
 @RestController
@@ -56,5 +57,18 @@ public class HospitalController {
     @GetMapping("/getBranchOfHospitalById")
     public ResponseEntity<ResponseStructure<List<Branch>>> getBranchOfHospitalById(@RequestParam int id) {
 		return hospitalService.getBranchOfHospitalById(id);
+	}
+
+
+    @GetMapping("/excel")
+	public void downloadHospitalExcel(HttpServletResponse response) throws Exception {
+	
+		response.setContentType("application/octet-stream");
+		String headerKey="Content-Disposition";
+		String headerValue ="attachment;filename=hospital.xls";
+		response.setHeader(headerKey, headerValue);
+		
+		
+		 hospitalService.downloadHospitalExcel(response);
 	}
 }

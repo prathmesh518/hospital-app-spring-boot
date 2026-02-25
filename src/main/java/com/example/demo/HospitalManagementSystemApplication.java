@@ -14,7 +14,7 @@ public class HospitalManagementSystemApplication {
 	}
 	
 	@Bean
-	public OpenAPI openAPI() {
+	OpenAPI openAPI() {
 		return new OpenAPI();
 	}
 

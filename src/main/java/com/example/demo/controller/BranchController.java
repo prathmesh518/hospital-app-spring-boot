@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,7 +19,7 @@ import com.example.demo.service.BranchService;
 import com.example.demo.util.ResponseStructure;
 
 @RestController
-public class BranchController {
+public class BranchController{
 
 	@Autowired
 	private BranchService branchService;
@@ -42,8 +43,11 @@ public class BranchController {
 	public ResponseEntity<ResponseStructure<Branch>> deleteBranchById(@RequestParam int id) {
 		return branchService.deleteBranchById(id);
 	}
+	@GetMapping("/getAllPatients")
 	public ResponseEntity<ResponseStructure<List<Patient>>> findAllPatients(@RequestParam int id) {
 		return branchService.findAllPatients(id);
 	}
+	
+	
 }
                                                                                                    
